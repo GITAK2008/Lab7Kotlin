@@ -16,7 +16,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun RobotCleanerScreen(modifier: Modifier = Modifier) {
+fun RobotCleanerScreen(
+    modifier: Modifier = Modifier,
+    onMenuClick: () -> Unit = {},
+    onDetailsClick: () -> Unit = {},
+    onSettingsClick: () -> Unit = {}
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -45,7 +50,7 @@ fun RobotCleanerScreen(modifier: Modifier = Modifier) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    MenuIcon()
+                    MenuIcon(onClick = onMenuClick)
                     BatteryIcon()
                 }
 
@@ -102,7 +107,8 @@ fun RobotCleanerScreen(modifier: Modifier = Modifier) {
             ) {
                 CircleIconButton(
                     size = 52.dp,
-                    background = Color(0xFFE3EDF7)
+                    background = Color(0xFFE3EDF7),
+                    onClick = onDetailsClick
                 ) {
                     ClockIcon()
                 }
@@ -116,7 +122,8 @@ fun RobotCleanerScreen(modifier: Modifier = Modifier) {
 
                 CircleIconButton(
                     size = 52.dp,
-                    background = Color(0xFFE3EDF7)
+                    background = Color(0xFFE3EDF7),
+                    onClick = onSettingsClick
                 ) {
                     CalendarIcon()
                 }

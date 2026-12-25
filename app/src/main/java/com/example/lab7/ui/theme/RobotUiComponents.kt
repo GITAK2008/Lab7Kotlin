@@ -34,12 +34,21 @@ internal object RobotColors {
 }
 
 @Composable
-internal fun MenuIcon(modifier: Modifier = Modifier) {
+internal fun MenuIcon(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null
+) {
+    val clickModifier = if (onClick != null) {
+        Modifier.clickable(onClick = onClick)
+    } else {
+        Modifier
+    }
+
     Image(
         painter = painterResource(R.drawable.ic_menu),
-        contentDescription = null,
+        contentDescription = if (onClick != null) "Open menu" else null,
         contentScale = ContentScale.Fit,
-        modifier = modifier.size(24.dp)
+        modifier = modifier.then(clickModifier).size(24.dp)
     )
 }
 

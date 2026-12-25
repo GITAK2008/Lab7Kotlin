@@ -2,7 +2,9 @@ package com.example.lab7.ui.theme
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,7 +22,11 @@ import androidx.compose.ui.unit.sp
 import com.example.lab7.R
 
 @Composable
-fun CleaningDetailsScreen(modifier: Modifier = Modifier) {
+fun CleaningDetailsScreen(
+    modifier: Modifier = Modifier,
+    onMenuClick: () -> Unit = {},
+    onSettingsClick: () -> Unit = {}
+) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -39,7 +45,7 @@ fun CleaningDetailsScreen(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                MenuIcon()
+                MenuIcon(onClick = onMenuClick)
                 BatteryIcon()
             }
 
@@ -110,10 +116,14 @@ fun CleaningDetailsScreen(modifier: Modifier = Modifier) {
 
                     Image(
                         painter = painterResource(R.drawable.ic_settings),
-                        contentDescription = null,
+                        contentDescription = "Open settings",
                         contentScale = ContentScale.Fit,
                         colorFilter = ColorFilter.tint(RobotColors.NavyMuted),
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onSettingsClick)
+                            .padding(8.dp)
                     )
                 }
 

@@ -28,7 +28,10 @@ import androidx.compose.ui.unit.sp
 import com.example.lab7.R
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
+fun SettingsScreen(
+    modifier: Modifier = Modifier,
+    onBackClick: () -> Unit = {}
+) {
     var turbo by remember { mutableStateOf(false) }
     var dryWipe by remember { mutableStateOf(true) }
 
@@ -48,7 +51,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .size(40.dp)
-                    .clickable { }
+                    .clickable(onClick = onBackClick)
                     .padding(8.dp)
             ) {
                 Image(
